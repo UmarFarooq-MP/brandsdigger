@@ -1,9 +1,6 @@
 package config
 
 import (
-	"fmt"
-	"os"
-
 	"github.com/spf13/viper"
 )
 
@@ -16,12 +13,13 @@ const (
 	DEEPSEEK_BASE_URL   = "deepseek.api.url"
 	DEEPSEEK_MODEL_NAME = "deepseek.model.name"
 
-	OPENAI_API_KEY    = "openai.api.key"
-	OPENAI_MODEL_NAME = "openai.model.name"
+	// LLM provider (any OpenAI-compatible endpoint; defaults to Google Gemini)
+	LLM_API_KEY    = "llm.api.key"
+	LLM_BASE_URL   = "llm.base.url"
+	LLM_MODEL_NAME = "llm.model.name"
 )
 
 func Init() {
-	fmt.Println("RAW OS ENV:", os.Getenv("API_KEY"), os.Getenv("API_SECRET"), os.Getenv("BASE_URL"))
 	_ = viper.BindEnv(GODADDY_API_KEY, "GODADDY_API_KEY")
 	_ = viper.BindEnv(GODADDY_API_SECRET, "GODADDY_API_SECRET")
 	_ = viper.BindEnv(GODADDY_BASE_URL, "GODADDY_BASE_URL")
@@ -30,13 +28,15 @@ func Init() {
 	_ = viper.BindEnv(DEEPSEEK_BASE_URL, "DEEPSEEK_BASE_URL")
 	_ = viper.BindEnv(DEEPSEEK_MODEL_NAME, "DEEPSEEK_MODEL_NAME")
 
-	_ = viper.BindEnv(OPENAI_API_KEY, "OPENAI_API_KEY")
+	_ = viper.BindEnv(LLM_API_KEY, "LLM_API_KEY")
+	_ = viper.BindEnv(LLM_BASE_URL, "LLM_BASE_URL")
+	_ = viper.BindEnv(LLM_MODEL_NAME, "LLM_MODEL_NAME")
 
-	viper.SetDefault(DEEPSEEK_API_KEY, "sk-85d4b7c15a1845852aaf947d")
 	viper.SetDefault(DEEPSEEK_MODEL_NAME, "deepseek-chat")
 	viper.SetDefault(DEEPSEEK_BASE_URL, "https://api.deepseek.com/v1/chat/completions")
 
-	viper.SetDefault(OPENAI_MODEL_NAME, "gpt-3.5-turbo")
+	viper.SetDefault(LLM_BASE_URL, "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+	viper.SetDefault(LLM_MODEL_NAME, "gemini-2.5-flash")
 	viper.SetDefault(GODADDY_BASE_URL, "https://api.ote-godaddy.com")
 
 }

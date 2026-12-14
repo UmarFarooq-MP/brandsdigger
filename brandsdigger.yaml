@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brandsdigger
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: brandsdigger
+  template:
+    metadata:
+      labels:
+        app: brandsdigger
+    spec:
+      containers:
+        - name: brandsdigger
+          image: ghcr.io/umarfarooq-mp/brandsdigger:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: brandsdigger-secrets
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: brandsdigger
+spec:
+  selector:
+    app: brandsdigger
+  ports:
+    - port: 80
+      targetPort: 8080

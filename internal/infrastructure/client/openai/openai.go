@@ -128,7 +128,7 @@ I have an idea for a startup or brand:
 	}
 
 	var nr nameResponse
-	if err := json.Unmarshal([]byte(content), &nr); err != nil {
+	if err := json.Unmarshal([]byte(stripCodeFences(content)), &nr); err != nil {
 		return nil, fmt.Errorf("failed to parse OpenAI JSON: %w\nRaw: %s", err, content)
 	}
 
@@ -145,16 +145,26 @@ I have an idea for a startup or brand:
 	return cleaned, nil
 }
 
+// stripCodeFences removes a ```json ... ``` wrapper that some models add around JSON output
+func stripCodeFences(s string) string {
+	s = strings.TrimSpace(s)
+	s = strings.TrimPrefix(s, "```json")
+	s = strings.TrimPrefix(s, "```")
+	s = strings.TrimSuffix(s, "```")
+	return strings.TrimSpace(s)
+}
+
 func cleanDomain(input string) string {
 	// Define a regex to remove leading numbers and dots (e.g., "1. ")
 	re := regexp.MustCompile(`^\d+\.\s*`)
 	return re.ReplaceAllString(input, "")
 }
 
-// New - Creates a new OpenAIMessageGen instance
-func New(apiKey, modelName string) *OpenAIMessageGen {
+// New - Creates a new OpenAIMessageGen instance for any OpenAI-compatible chat endpoint
+// (OpenAI, Gemini via its OpenAI-compatible URL, DeepSeek, ...)
+func New(apiKey, apiUrl, modelName string) *OpenAIMessageGen {
 	return &OpenAIMessageGen{
-		ApiUrl:    "https://api.openai.com/v1/chat/completions",
+		ApiUrl:    apiUrl,
 		ApiKey:    apiKey,
 		ModelName: modelName,
 	}

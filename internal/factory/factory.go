@@ -24,8 +24,9 @@ func Init() {
 
 	config.Init()
 	Generate = openai.New(
-		viper.GetString(config.OPENAI_API_KEY),
-		viper.GetString(config.OPENAI_MODEL_NAME),
+		viper.GetString(config.LLM_API_KEY),
+		viper.GetString(config.LLM_BASE_URL),
+		viper.GetString(config.LLM_MODEL_NAME),
 	)
 	DomainValidator = godaddy.New(
 		viper.GetString(config.GODADDY_API_KEY),
