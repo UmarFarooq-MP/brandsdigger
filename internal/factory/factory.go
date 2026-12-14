@@ -5,8 +5,8 @@ import (
 	"brandsdigger/internal/domain/auth"
 	"brandsdigger/internal/domain/dns"
 	"brandsdigger/internal/domain/names"
-	"brandsdigger/internal/infrastructure/client/godaddy"
 	"brandsdigger/internal/infrastructure/client/openai"
+	"brandsdigger/internal/infrastructure/client/rdap"
 	lJwt "brandsdigger/internal/infrastructure/jwt"
 
 	"github.com/spf13/viper"
@@ -28,10 +28,7 @@ func Init() {
 		viper.GetString(config.LLM_BASE_URL),
 		viper.GetString(config.LLM_MODEL_NAME),
 	)
-	DomainValidator = godaddy.New(
-		viper.GetString(config.GODADDY_API_KEY),
-		viper.GetString(config.GODADDY_API_SECRET),
-		viper.GetString(config.GODADDY_BASE_URL),
-	)
+	// Free domain check via the Verisign RDAP registry (.com); no API key needed
+	DomainValidator = rdap.New("https://rdap.verisign.com/com/v1")
 	Token = lJwt.New("Shahroz_is_gay")
 }
